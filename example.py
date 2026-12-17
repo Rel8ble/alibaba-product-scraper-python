@@ -20,7 +20,7 @@ run_input = {
 }
 
 run = client.actor("rel8ble/alibaba-product-search-scraper").call(run_input=run_input)
-products = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+products = list(client.dataset(run.default_dataset_id).iterate_items())
 products.sort(key=lambda p: (p.get("priceMin") is None, p.get("priceMin") or 0))
 print(f"Got {len(products)} products")
 

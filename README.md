@@ -11,7 +11,7 @@ The actor calls the same JSON endpoint Alibaba's own search page uses, over plai
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -26,7 +26,7 @@ run = client.actor("rel8ble/alibaba-product-search-scraper").call(run_input={
     "verifiedSuppliersOnly": True,
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["priceMin"], p["moq"], p["supplierName"], p["title"][:60])
 ```
 
